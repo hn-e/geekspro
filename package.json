@@ -1,0 +1,25 @@
+{
+  "name": "meridian-catalogue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extensible Product Catalogue PoC with React (TypeScript) and Node.js (TypeScript)",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "postinstall": "npm run build --workspace=@catalogue/shared",
+    "dev": "npm run build --workspace=@catalogue/shared && concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@catalogue/backend\" \"npm run dev --workspace=@catalogue/frontend\"",
+    "build": "npm run build --workspace=@catalogue/shared && npm run build --workspace=@catalogue/backend && npm run build --workspace=@catalogue/frontend",
+    "test": "npm run build --workspace=@catalogue/shared && npm run test --workspace=@catalogue/backend && npm run test --workspace=@catalogue/frontend",
+    "typecheck": "npm run build --workspace=@catalogue/shared && npm run typecheck --workspace=@catalogue/backend && npm run typecheck --workspace=@catalogue/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
